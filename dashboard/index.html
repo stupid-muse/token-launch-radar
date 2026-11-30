@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-in">
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub" id="subline">Pre-token protocols, priced by their tokenised peers.</p>
+    </div>
+    <div class="mast-stats" id="mast-stats"></div>
+  </div>
+</header>
+
+<main>
+  <section id="view-board">
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search name, slug or category" autocomplete="off">
+      <select id="cat" aria-label="Category"></select>
+      <select id="set" aria-label="Set">
+        <option value="all">All rows</option>
+        <option value="watch">Watchlist only</option>
+        <option value="early">Early only</option>
+      </select>
+      <select id="sort" aria-label="Sort">
+        <option value="rank">Sort: rank</option>
+        <option value="implied">Sort: implied value</option>
+        <option value="tvl">Sort: TVL</option>
+        <option value="change">Sort: 7d change</option>
+        <option value="multiple">Sort: peer multiple</option>
+        <option value="odds">Sort: launch odds</option>
+        <option value="name">Sort: name</option>
+      </select>
+      <button id="to-live" type="button">Live tokens</button>
+    </div>
+
+    <details class="model" id="model-panel">
+      <summary>How every value on this board is derived</summary>
+      <div id="model-body"></div>
+    </details>
+
+    <p class="count" id="count"></p>
+    <div class="table-wrap">
+      <table id="board">
+        <thead><tr>
+          <th class="num">#</th><th>Protocol</th><th>Set</th><th>Category</th>
+          <th class="num">TVL</th><th class="num">7d</th><th class="num">Peers</th>
+          <th class="num">Multiple</th><th class="num">Odds</th><th class="num">Implied value</th>
+        </tr></thead>
+        <tbody id="board-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="view-live" hidden>
+    <div class="controls">
+      <button id="to-board" type="button">Back to the board</button>
+      <p class="live-note">Already tokenised: the market's own market cap and its ratio to TVL.
+      These protocols are the peer evidence the board's multiples come from; they are never rescored.</p>
+    </div>
+    <div class="table-wrap">
+      <table id="live">
+        <thead><tr>
+          <th>Protocol</th><th>Symbol</th><th>Category</th>
+          <th class="num">TVL</th><th class="num">Market cap</th><th class="num">Mcap / TVL</th>
+        </tr></thead>
+        <tbody id="live-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="view-detail" hidden></section>
+</main>
+
+<footer>
+  <p id="footline"></p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
